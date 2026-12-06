@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/grtninja/Forgekeeper-GDDR-Check/blob/main/schema/gddr-result.schema.json",
+  "title": "Forgekeeper GDDR benchmark or dry-run result",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "status",
+    "run_state",
+    "mutation_performed",
+    "restore_required",
+    "restore_proof",
+    "target",
+    "correctness"
+  ],
+  "properties": {
+    "schema_version": {"const": "forgekeeper.gddr-benchmark.v1"},
+    "status": {"enum": ["planned", "accepted", "failed_correctness", "error"]},
+    "run_state": {"enum": ["DRY_RUN", "WORKLOAD_ACCEPTED", "FAILED_CORRECTNESS", "ERROR"]},
+    "mutation_performed": {"const": false},
+    "restore_required": {"const": false},
+    "restore_proof": {"const": "not_applicable_read_only_harness"},
+    "target": {
+      "type": "object",
+      "properties": {
+        "gpu_uuid": {"type": ["string", "null"]},
+        "pci_bus_id": {"type": ["string", "null"]},
+        "pnp_subsystem_id": {"type": ["string", "null"]},
+        "vbios_version": {"type": ["string", "null"]},
+        "driver_version": {"type": ["string", "null"]}
+      },
+      "required": ["gpu_uuid", "pci_bus_id"]
+    },
+    "device_gddr": {
+      "type": "object",
+      "properties": {"namespace": {"const": "on_device_gddr"}}
+    },
+    "host_pcie": {
+      "type": "object",
+      "properties": {"namespace": {"const": "host_pcie_not_gddr"}}
+    },
+    "correctness": {
+      "type": "object",
+      "required": ["fail_on_any_mismatch"],
+      "properties": {
+        "fail_on_any_mismatch": {"const": true},
+        "mismatch_count": {"type": ["integer", "null"], "minimum": 0},
+        "first_mismatch": {"type": ["integer", "null"], "minimum": 0},
+        "deterministic_output_hash": {"type": ["string", "null"]}
+      }
+    }
+  },
+  "additionalProperties": true
+}

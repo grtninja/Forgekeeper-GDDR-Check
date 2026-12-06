@@ -1,0 +1,62 @@
+{
+  "schema_version": "forgekeeper.gddr-multigpu.v1",
+  "devices": [
+    {
+      "gpu_uuid": "GPU-REPLACE-WITH-EXACT-UUID-A",
+      "pci_bus_id": "0000:01:00.0",
+      "placement": {
+        "machine": "example-workstation",
+        "physical_slot": "replace-with-confirmed-slot",
+        "display_role": "replace-with-confirmed-role",
+        "board_sku": "replace-with-confirmed-sku"
+      },
+      "control": {
+        "snapshot_path": "examples/gpu-a-control-snapshot.json",
+        "snapshot_id": "gpu-a-candidate"
+      }
+    },
+    {
+      "gpu_uuid": "GPU-REPLACE-WITH-EXACT-UUID-B",
+      "pci_bus_id": "0000:02:00.0",
+      "placement": {
+        "machine": "example-workstation",
+        "physical_slot": "replace-with-confirmed-slot",
+        "display_role": "replace-with-confirmed-role",
+        "board_sku": "replace-with-confirmed-sku"
+      },
+      "control": {
+        "snapshot_path": "examples/gpu-b-control-snapshot.json",
+        "snapshot_id": "gpu-b-candidate"
+      }
+    },
+    {
+      "gpu_uuid": "GPU-REPLACE-WITH-EXACT-UUID-C",
+      "pci_bus_id": "0000:03:00.0",
+      "placement": {
+        "machine": "example-workstation",
+        "physical_slot": "replace-with-confirmed-slot",
+        "display_role": "replace-with-confirmed-role",
+        "board_sku": "replace-with-confirmed-sku"
+      },
+      "control": {
+        "snapshot_path": "examples/gpu-c-control-snapshot.json",
+        "snapshot_id": "gpu-c-candidate"
+      }
+    }
+  ],
+  "groups": {
+    "matched-pair": [
+      "GPU-REPLACE-WITH-EXACT-UUID-A",
+      "GPU-REPLACE-WITH-EXACT-UUID-B"
+    ],
+    "all-three": [
+      "GPU-REPLACE-WITH-EXACT-UUID-A",
+      "GPU-REPLACE-WITH-EXACT-UUID-B",
+      "GPU-REPLACE-WITH-EXACT-UUID-C"
+    ]
+  },
+  "topology": {
+    "source": "replace-with-hash-bound-nvidia-smi-topo-and-Windows-placement-receipt",
+    "sha256": "replace"
+  }
+}
