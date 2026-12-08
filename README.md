@@ -4,6 +4,11 @@ Standalone Windows tooling for NVIDIA GPU memory bandwidth measurement and silen
 The C++ planner does not load CUDA or change hardware settings. The separately built CUDA benchmark
 allocates and exercises GPU memory. Start with the planner; do not run a stress test alongside a
 GPU-bound job. Install the CUDA Toolkit separately for the GPU benchmark. No vendor binaries are included.
+### Start with the option that fits your setup
+
+- **Planning only:** [build and run the CPU-only planner](#quick-start-planner-only). It does not load CUDA or touch GPU settings.
+- **Testing a GPU:** the separate CUDA benchmark measures delivered bandwidth and checks for data corruption. It needs the CUDA Toolkit and time on an idle GPU.
+- **What this is not:** an overclocking utility. The public build and planner can be tried without running a GPU stress test.
 
 ## Quick start: planner only
 
